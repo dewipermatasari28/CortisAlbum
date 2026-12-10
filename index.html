@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORTIS STORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <h2>♡ CORTIS STORE</h2>
+            <p></p>
+        </div>
+
+        <nav>
+            <a href="#home">🏠 Home</a>
+            <a href="#produk">🛍️ Produk</a>
+            <a href="#tentang">💙 Tentang</a>
+            <a href="#keranjang">🛒 Keranjang (<span id="jumlah">0</span>)</a>
+        </nav>
+
+        <div class="auth-area">
+            <span id="userEmail"></span>
+            <button id="loginBtn" class="login-btn" onclick="bukaLogin()">Login</button>
+            <button id="logoutBtn" class="login-btn" onclick="logout()" hidden>Logout</button>
+        </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="home" id="home">
+        <div class="home-text">
+            <p class="welcome"> HELLO, CORTIS LOVERS!</p>
+            <h1>WELCOME TO<br><span>CORTIS STORE!</span></h1>
+            <p>Find Your Favorite CORTIS Merchandise! ✨</p>
+            <p class="deskripsi">
+                Bring your favorite CORTIS collection closer to you.
+                Let's find something special today!
+            </p>
+            <a href="#produk" class="tombol">Explore Collection ♡</a>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section class="produk" id="produk">
+        <h2>Our Collection </h2>
+
+        <div class="container">
+
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/e6/23/e9/e623e9264241f5c6077a7597ff99a233.jpg" alt="CORTIS Album 01">
+                <h3>CORTIS Album RED RED</h3>
+                <p>Rp185.000</p>
+                <button onclick="tambah('CORTIS Album 01', 185000)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/c1/44/18/c14418b845914a94cd47495d3d775270.jpg" alt="CORTIS Album 02">
+                <h3>Cortis GREENGREEN</h3>
+                <p>Rp210.000</p>
+                <button onclick="tambah('CORTIS Album 02', 210000)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/bf/5f/b7/bf5fb70c668124382c5f4ee1b1407471.jpg" alt="CORTIS Lightstick">
+                <h3>CORTIS Lightstick</h3>
+                <p>Rp495.000</p>
+                <button onclick="tambah('CORTIS Lightstick', 495000)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/cf/e8/58/cfe858aae2007fc7c23020825cb15bcf.jpg"  alt="Lightstick Version 2">
+                <h3>COLOR OUTSIDE THE LINES Concept Photo 'Scene 1'</h3>
+                <p>Rp450.000</p>
+                <button onclick="tambah('Lightstick Version 2', 450000)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/e0/86/2c/e0862cca3eaa82cc484898b5f5665eb1.jpg" alt="CORTIS Ball">
+                <h3>CORTIS Ball Album Ver </h3>
+                <p>Rp125.000</p>
+                <button onclick="tambah('CORTIS Ball', 125000)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/86/95/1e/86951e9e282ea2bd05dc3273a0888561.jpg" alt="CORTIS Special Ball">
+                <h3>COER 1st Anniversary Merch Cortis Ball Beanie</h3>
+                <p>Rp150.000</p>
+                <button onclick="tambah('CORTIS Special Ball', 150000)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/78/e5/d5/78e5d5a36dc6c25b037800ced2bd7fd6.jpg" alt="Anniversary Jacket">
+                <h3>Anniversary Jacket</h3>
+                <p>Rp650.000</p>
+                <button onclick="tambah('Anniversary Jacket', 650000)">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/1200x/fa/9a/be/fa9abe50181081cd76be454c0ca84d2e.jpg" alt="CORTIS Special Jacket">
+                <h3>cortis photocard official</h3>
+                <p>Rp550.000</p>
+                <button onclick="tambah('CORTIS Special Jacket', 550000)">Tambah ke Keranjang</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- KERANJANG -->
+    <section class="keranjang" id="keranjang">
+        <h2>Shopping Cart</h2>
+
+        <div id="daftar">
+            <p>Keranjang masih kosong.</p>
+        </div>
+
+        <h3>Total: <span id="total">Rp0</span></h3>
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="tentang" id="tentang">
+        <h2>About CORTIS STORE</h2>
+        <p>
+            Welcome to CORTIS STORE! Temukan berbagai koleksi merchandise
+            favoritmu di sini. Terima kasih sudah berkunjung!
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>♡ CORTIS STORE | Your Happiness, Your Collection!</p>
+    </footer>
+
+
+    <!-- LOGIN MODAL -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+
+            <button class="close-login" onclick="tutupLogin()" aria-label="Tutup">&times;</button>
+
+            <div class="login-logo">♡</div>
+
+            <h2 id="judulLogin">Welcome Back!</h2>
+            <p class="login-subtitle" id="subjudulLogin">
+                Login to your CORTIS STORE account
+            </p>
+
+            <form id="authForm">
+
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan email kamu"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="password">Password</label>
+
+                <div class="password-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan password"
+                        autocomplete="current-password"
+                        minlength="6"
+                        required
+                    >
+                    <button type="button" id="togglePassword" onclick="lihatPassword()">Lihat</button>
+                </div>
+
+                <button type="submit" id="authSubmit" class="submit-login">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="authMessage" role="status"></p>
+
+            <div class="switch-mode">
+                <span id="teksMode">Belum punya akun?</span>
+                <button type="button" id="gantiMode" onclick="gantiMode()">Daftar di sini</button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
